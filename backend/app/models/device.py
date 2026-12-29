@@ -29,6 +29,7 @@ class Device(BaseModel):
 
     # Campos específicos do SNMP
     ip = Column(INET, nullable=True)  # IP do dispositivo SNMP
+    mac_address = Column(String(17), nullable=True)  # Learned while the device answers; finds it if the IP changes
     community_string = Column(String(255), nullable=True)  # Community string
     port = Column(Integer, default=161, nullable=True)  # Porta SNMP (padrão 161)
     snmp_base_oid = Column(String(255), nullable=True)  # OID base para o dispositivo
