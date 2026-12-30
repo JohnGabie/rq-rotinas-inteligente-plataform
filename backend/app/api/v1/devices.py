@@ -184,6 +184,9 @@ def update_device(
             detail="Dispositivo não encontrado"
         )
 
+    if device_in.ip and device_in.ip != str(device.ip):
+        device.mac_address = None  # May be another device: learn its MAC again
+
     device = crud_device.update(db, db_obj=device, obj_in=device_in)
 
     # Criar log de atividade

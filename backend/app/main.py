@@ -117,6 +117,7 @@ async def lifespan(app: FastAPI):
     logger.info("Iniciando aplicação...")
     from app.websocket.manager import set_main_loop
     set_main_loop(asyncio.get_running_loop())
+    await monitoring_service.follow_moved_devices()
     await _restore_devices_state()
     scheduler_service.start()
     logger.info("Scheduler de rotinas iniciado")

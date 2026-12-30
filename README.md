@@ -197,6 +197,12 @@ Na primeira execução, aplique as migrações para criar as tabelas:
 docker compose exec backend alembic upgrade head
 ```
 
+O `docker-compose.yml` também aplica as migrações pendentes sempre que o backend inicia.
+
+#### Réguas SNMP que mudam de IP
+
+Enquanto a régua responde, o backend guarda o endereço físico (MAC) dela. Se ela parar de responder, ele a procura pelo MAC nas redes locais do servidor e atualiza o IP de todas as tomadas dela. O servidor precisa estar na mesma rede da régua, e só redes de até 254 endereços são varridas.
+
 ### 5. Acesse a plataforma
 
 Abra o navegador e acesse:

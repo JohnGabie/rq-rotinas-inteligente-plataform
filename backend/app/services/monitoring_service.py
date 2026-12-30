@@ -20,6 +20,7 @@ def now_sao_paulo():
 
 from app.crud.device import crud_device
 from app.models.enums import DeviceStatus
+from app.services.device_locator import device_locator
 from app.services.device_service import device_service
 from app.websocket.manager import manager
 from app.core.config import settings
@@ -104,6 +105,7 @@ class MonitoringService:
 
         while self._running:
             try:
+                await self.follow_moved_devices()
                 await self._check_all_devices()
                 self._check_count += 1
 
@@ -115,6 +117,20 @@ class MonitoringService:
             except Exception as e:
                 logger.error(f"Erro no loop de monitoramento: {e}")
                 await asyncio.sleep(interval)
+
+    async def follow_moved_devices(self):
+        """Update the IP of SNMP devices that moved. A failure here never stops the monitoring."""
+        def check():
+            db = SessionLocal()
+            try:
+                device_locator.check(db)
+            finally:
+                db.close()
+
+        try:
+            await asyncio.to_thread(check)
+        except Exception as e:
+            logger.error(f"Could not check the address of the SNMP devices: {e}")
 
     async def _check_all_devices(self):
         """
